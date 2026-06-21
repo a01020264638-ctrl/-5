@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏡 AI 방꾸미기 타이쿤 v5</title>
+    <style>
+        /* 아기자기하고 발랄한 파스텔톤 게임 스타일 UI 디자인 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+            background-color: #FFF9E6; /* 따뜻하고 귀여운 연노란색 배경 */
+            color: #4A3E3D;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card {
+            max-width: 500px; /* 아이패드/모바일에서 튀어나가지 않도록 최적화 */
+            width: 100%;
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 24px;
+            border: 4px solid #FFD166; 
+            box-shadow: 0 10px 0px #F4A261; 
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #E76F51;
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #F4A261;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .game-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #FFFBF0;
+            border: 2px dashed #F4A261;
+            border-radius: 14px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: #E76F51;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #FFD166;
+            font-size: 14px;
+            font-weight: bold;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            color: #4A3E3D;
+            cursor: pointer;
+        }
+
+        /* 손가락으로 왔다갔다 움직이는 귀여운 슬라이더 디자인 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #E9C46A;
+            outline: none;
+            margin: 10px 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #E76F51;
+            cursor: pointer;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .range-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 5px;
+        }
+
+        .range-label-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: bold;
+            color: #264653;
+        }
+
+        /* 튀어나감 방지: 도면 가시성을 유지하면서 적절한 크기로 고정 */
+        #roomCanvas {
+            background: #FFFFFF;
+            border: 4px solid #264653;
+            border-radius: 16px;
+            display: block;
+            margin: 15px auto;
+            max-width: 100%;
+            box-shadow: 0 5px 0px #2A9D8F;
+        }
+
+        /* 꾹 누르고 싶게 생긴 게임 시작 버튼 */
+        .start-btn {
+            width: 100%;
+            background-color: #2A9D8F;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #1D6F65;
+            transition: all 0.1s;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0px #1D6F65;
+        }
+
+        /* 아기자기한 AI 결과창 게임 리포트 */
+        .result-panel {
+            display: none;
+            background-color: #E8F1F5;
+            border: 3px solid #3B82F6;
+            padding: 15px;
+            border-radius: 14px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 5px 0px #2563EB;
+        }
+
+        .result-panel strong {
+            font-size: 16px;
+            color: #1D4ED8;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #3B82F6;
+        }
+        .stat-card { text-align: center; width: 48%; }
+        .stat-title { font-size: 12px; color: #6B7280; font-weight: bold; margin-bottom: 2px; }
+        .stat-val { font-size: 18px; font-weight: 900; color: #10B981; }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <h1>🏡 AI 방꾸미기 시뮬레이션</h1>
+    <div class="subtitle">✨ 인공지능 공간 디자인 시뮬레이션 게임 ✨</div>
+
+    <div class="game-section">
+        <label>📐 1단계: 손가락으로 터치해서 방 크기 정하기!</label>
+        
+        <div class="range-container">
+            <div class="range-label-box">
+                <span>방 가로 넓이 ↔️</span>
+                <span id="widthVal" style="color:#E76F51;">4.0미터</span>
+            </div>
+            <input type="range" id="widthRange" min="2.5" max="6" step="0.5" value="4">
+        </div>
+
+        <div class="range-container">
+            <div class="range-label-box">
+                <span>방 세로 깊이 ↕️</span>
+                <span id="heightVal" style="color:#E76F51;">4.0미터</span>
+            </div>
+            <input type="range" id="heightRange" min="2.5" max="6" step="0.5" value="4">
+        </div>
+    </div>
+
+    <div class="game-section">
+        <label>📦 2단계: 방에 배치할 가구의 개수 고르기!</label>
+        <select id="furnitureCountSelect">
+            <option value="minimal">🍃 미니멀 모드 (최소 필수 가구만 딱 깔끔하게!)</option>
+            <option value="normal" selected>🏡 노멀 모드 (알맞고 조화로운 가구 구성!)</option>
+            <option value="full">🎒 풀옵션 꽉꽉 모드 (소품과 장식까지 알차게 가득!)</option>
+        </select>
+    </div>
+
+    <div class="game-section">
+        <label>🎨 3단계: 내 방의 특별한 테마 선택하기!</label>
+        <select id="lifestyleSelect">
+            <option value="study">🎓 열공 스터디룸 테마 (학업 몰입도 업!)</option>
+            <option value="gamer">🎮 프로 게이머 아지트 테마 (화려한 PC방 느낌!)</option>
+            <option value="creator">🎥 1인 인플루언서 스튜디오 테마 (방송장비 세팅!)</option>
+            <option value="homecafe">☕ 힐링 가득 홈카페 테마 (인스타 감성 뿜뿜!)</option>
+            <option value="fitness">🏋️ 파워 홈트레이닝 헬스룸 테마 (오운완 가능!)</option>
+            <option value="butler">🐱 집사&반려동물 공존형 테마 (캣타워 필수 배치!)</option>
